@@ -52,6 +52,10 @@
     {
       "id": "w13",
       "say": "The gauge read 0.00 in, so this is a dry week. At 850 CFU/100 mL it matches weeks 8 and 12 exactly, and the plate counts (45 and 40) are the same pair as week 12’s; the sampler confirms they are this week’s own direct count off the physical plates. Nitrate read 2.2 ppm on the same test strip, the first reading this season that is not 1.5 ppm. Water temperature was 10.0 C (50 F), up slightly from last week’s season low of 9.2 C. Turbidity read 80 cm, down from 86 cm. The tide was near high and still coming in."
+    },
+    {
+      "id": "w14",
+      "say": "The 48 hour antecedent rain is 0.00 in, which makes this a dry week by the site’s own rule. But the gauge read 3.50 in at 16:37 on 27 November, the largest reading of the season, for rain that began at 10:10 on 26 November. The sampler reports that none of it fell after the window opened at 16:10 on 27 November. As in weeks 6 and 12, a large storm ended just before the 48 hour window, so the rain log matters more than the 48 hour figure here. Water temperature fell to 8.5 C (47.3 F), the coldest of the season. Turbidity read 81 cm, close to last week’s 80 cm. Nitrate read 1.5 ppm again. The tide was low and ebbing. Plate counts (30 and 30) are the sampler’s own."
     }
   ],
   "advisories": []

@@ -267,6 +267,51 @@
    "date": "2026-11-27",
    "reading_in": 3.5,
    "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-11-28",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-11-29",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-11-30",
+   "reading_in": 0.44,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-12-01",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-12-02",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-12-03",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-12-04",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-12-05",
+   "reading_in": 0.41,
+   "source": "project rain gauge near the boathouse"
+  },
+  {
+   "date": "2026-12-06",
+   "reading_in": 0.0,
+   "source": "project rain gauge near the boathouse"
   }
  ],
  "gauge_correction": "Corrected 10 November 2026: the gauge was described as at the boathouse. It stands near the boathouse, not at it. No reading changed."

@@ -56,6 +56,10 @@
     {
       "id": "w14",
       "say": "The 48 hour antecedent rain is 0.00 in, which makes this a dry week by the site’s own rule. But the gauge read 3.50 in at 16:37 on 27 November, the largest reading of the season, for rain that began at 10:10 on 26 November. The sampler reports that none of it fell after the window opened at 16:10 on 27 November. As in weeks 6 and 12, a large storm ended just before the 48 hour window, so the rain log matters more than the 48 hour figure here. Water temperature fell to 8.5 C (47.3 F), the coldest of the season. Turbidity read 81 cm, close to last week’s 80 cm. Nitrate read 1.5 ppm again. The tide was low and ebbing. Plate counts (30 and 30) are the sampler’s own."
+    },
+    {
+      "id": "w15",
+      "say": "The 48 hour antecedent rain is 0.41 in, read at 10:00 on 5 December and confirmed by the sampler to have fallen after the window opened at 16:00 on 4 December. That puts this week between the dry and wet groups, so it is counted in neither. The gauge also read 0.44 in on 30 November, outside the window, and 0.00 in every other day from 28 November to 6 December. Water temperature was 9.0 C (48.2 F), up slightly from last week’s season low of 8.5 C. Turbidity read 86 cm, a little clearer than 81 cm last week. The tide was lowish and coming in. Plate counts (40 and 35) are the sampler’s own."
     }
   ],
   "advisories": []

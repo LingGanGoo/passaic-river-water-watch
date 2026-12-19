@@ -21,12 +21,15 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  // same steps as the grid: 0 is the lightest shade, 6 ppm and over the darkest
-  function shade(v) { return v > 0 ? Math.min(4, Math.ceil(v / 6 * 4)) : 0; }
+  // same steps as the grid: 0, up to 0.5, up to 1, up to 3, over 3 ppm
+  var STEPS = [0, 0.5, 1, 3];
+  function shade(v) { for (var i = 0; i < STEPS.length; i++) if (v <= STEPS[i]) return i; return 4; }
 
   var data = JSON.parse($('amData').textContent);
   var sampled = {};
-  data.outfalls.forEach(function (o) { sampled[o.outfall_id] = true; });
+  data.outfalls.forEach(function (o) { if (o.outfall_id) sampled[o.outfall_id] = true; });
+  // the dock pipe has no map position, like the dock itself
+  var mapped = data.outfalls.filter(function (o) { return o.lat != null; });
 
   var map = L.map('map', { scrollWheelZoom: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
@@ -34,8 +37,8 @@
 
   var bounds = [];
   // outfalls are listed north to south; a pipe within 40 m of the one above it takes its label on the left
-  data.outfalls.forEach(function (o, i) {
-    var prev = data.outfalls[i - 1];
+  mapped.forEach(function (o, i) {
+    var prev = mapped[i - 1];
     var close = prev && Math.abs(prev.lat - o.lat) * 111000 < 40 && Math.abs(prev.lon - o.lon) * 84000 < 40;
     var rs = data.readings.filter(function (r) { return r.short_id === o.short_id; })
       .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -43,7 +46,7 @@
     var fill = last ? SEQ[shade(last.ammonia_ppm)] : PAPER;
     var html = '<b>' + esc(o.short_id) + ', ' + esc(o.site_label) + '</b><br>NJDEP outfall ' + esc(o.outfall_id) +
       '<br>' + esc(o.material) + ' pipe, ' + esc(o.municipality) + '<br>' +
-      rs.map(function (r) { return dShort(r.date) + ', ' + esc(r.time) + ': ' + r.ammonia_ppm + ' ' + esc(data.unit); }).join('<br>');
+      rs.map(function (r) { return dShort(r.date) + ', ' + esc(r.time) + ': ' + r.ammonia_ppm + ' ' + esc(data.unit) + (r.flow ? ', ' + esc(r.flow) : ''); }).join('<br>');
     L.marker([o.lat, o.lon], { icon: L.divIcon({ className: '', iconSize: [16, 16],
       html: '<div class="stn-mark" style="width:16px;height:16px;background:' + fill + '"></div>' }) })
       .bindPopup(html)
@@ -51,7 +54,7 @@
       .addTo(map);
     bounds.push([o.lat, o.lon]);
   });
-  map.fitBounds(bounds, { padding: [60, 60], maxZoom: 17 });
+  map.fitBounds(bounds, { padding: [60, 60], maxZoom: 16 });
 
   var chip = document.createElement('span');
   chip.textContent = 'Other stormwater outfalls: loading';

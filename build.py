@@ -232,29 +232,47 @@ def load_ammonia(station):
     am = json.loads((ROOT / "data" / "ammonia-2026.json").read_text())
     rad = math.pi / 180
     for o in am["outfalls"]:
+        if o["lat"] is None:          # the dock pipe: not mapped, like the dock itself
+            o["dist_m"] = None
+            continue
         dy = (o["lat"] - station["latitude"]) * 111_000
         dx = (o["lon"] - station["longitude"]) * 111_000 * math.cos(station["latitude"] * rad)
         o["dist_m"] = round(math.hypot(dx, dy), -1)
-    # north to south, the order a rower passes them going downstream
-    am["outfalls"].sort(key=lambda o: -o["lat"])
+    # north to south, the order a rower passes them going downstream; the dock pipe first
+    am["outfalls"].sort(key=lambda o: -(o["lat"] if o["lat"] is not None else 90))
     days = sorted({(r["date"], r["time"]) for r in am["readings"]})
-    cell = {(r["short_id"], r["date"]): r["ammonia_ppm"] for r in am["readings"]}
-    am["days"] = [{"date": d, "time": t, "label": d_noyear(date.fromisoformat(d))} for d, t in days]
+    cell = {(r["short_id"], r["date"]): r for r in am["readings"]}
+    visit = {v["date"]: v for v in am.get("visits", [])}
+    am["days"] = [{"date": d, "time": t, "label": d_noyear(date.fromisoformat(d)), "visit": visit.get(d)}
+                  for d, t in days]
     am["grid"] = [{"outfall": o, "cells": [cell.get((o["short_id"], d)) for d, _ in days]}
                   for o in am["outfalls"]]
+    ctl = {}
+    for c in am.get("controls", []):
+        ctl.setdefault(c["kind"], {"label": c["label"], "cells": {}})["cells"][c["date"]] = c
+    am["control_rows"] = [{"label": v["label"], "cells": [v["cells"].get(d) for d, _ in days]} for v in ctl.values()]
     vals = [r["ammonia_ppm"] for r in am["readings"]]
     am["n"] = len(vals)
+    am["n_controls"] = len(am.get("controls", []))
     am["all_zero"] = bool(vals) and all(v == 0 for v in vals)
     am["max"] = max(vals) if vals else None
+    am["flowing"] = [sum(1 for r in am["readings"] if r["date"] == d and r.get("flow") == "flowing") for d, _ in days]
+    am["first_long"] = d_noyear(date.fromisoformat(days[0][0]))
+    am["last_long"] = d_long(date.fromisoformat(days[-1][0]))
+    am["updated_long"] = d_long(date.fromisoformat(am["released"]))
+    am["mapped"] = [o for o in am["outfalls"] if o["lat"] is not None]
     am["page_json"] = json.dumps({k: am[k] for k in ("unit", "outfalls", "readings", "days")})
     return am
 
 
-def ammonia_shade(v, top=6.0):
-    """Index into the five --seq tokens for an ammonia value, 0 to 6 ppm and over."""
+AMMONIA_STEPS = [0, 0.5, 1, 3]   # upper ends of shades 0 to 3; above 3 ppm is shade 4
+
+
+def ammonia_shade(v):
+    """Index into the five --seq tokens: 0, up to 0.5, up to 1, up to 3, over 3 ppm."""
     if v is None:
         return None
-    return min(4, math.ceil(v / top * 4)) if v > 0 else 0
+    return next((i for i, top in enumerate(AMMONIA_STEPS) if v <= top), 4)
 
 
 def main():
@@ -406,16 +424,22 @@ def write_map_data(dataset):
 
 
 def write_ammonia_csv(pub):
-    """CSV twin of the ammonia JSON, one row per reading with its outfall's details."""
+    """CSV twin of the ammonia JSON: one row per pipe reading, then the blank and river checks."""
     am = json.loads((ROOT / "data" / "ammonia-2026.json").read_text())
     by_id = {o["short_id"]: o for o in am["outfalls"]}
-    cols = ["date", "time", "outfall_id", "site_label", "latitude", "longitude", "ammonia_ppm", "method"]
-    lines = [",".join(cols)]
+    cols = ["date", "time", "sample", "njdep_outfall_id", "site_label", "latitude", "longitude",
+            "pipe_flow", "water_tested", "ammonia_ppm"]
+    blank = lambda v: "" if v is None else f"{v}"
+    rows = []
     for r in am["readings"]:
         o = by_id[r["short_id"]]
-        row = [r["date"], r["time"], o["outfall_id"], o["site_label"], f"{o['lat']}", f"{o['lon']}",
-               f"{r['ammonia_ppm']:g}", am["method"]]
-        lines.append(",".join(f'"{v}"' if ("," in v or '"' in v) else v for v in (s.replace('"', '""') for s in row)))
+        rows.append([r["date"], r["time"], "pipe " + r["short_id"], blank(o["outfall_id"]), o["site_label"],
+                     blank(o["lat"]), blank(o["lon"]), r.get("flow", ""), r.get("water", ""), f"{r['ammonia_ppm']:g}"])
+    for c in am.get("controls", []):
+        rows.append([c["date"], c["time"], c["kind"], "", c["label"], "", "", "", "", f"{c['ammonia_ppm']:g}"])
+    lines = [",".join(cols)]
+    for row in rows:
+        lines.append(",".join(f'"{v}"' if ("," in v or '"' in v) else v for v in (x.replace('"', '""') for x in row)))
     (pub / "ammonia-2026.csv").write_text("\n".join(lines) + "\n")
 
 

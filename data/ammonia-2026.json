@@ -4,25 +4,26 @@
  "author": "Haolin Li",
  "license": "CC BY 4.0",
  "released": "2026-12-19",
- "method": "API ammonia test strips. Water taken from the flow out of each outfall pipe.",
+ "method": "API ammonia test strips (0 to 6 ppm), each read after the time printed on the bottle. On 13 December every pipe was flowing and the water came from that flow. On 19 December no pipe was flowing, so the water was what sat in or at the mouth of each pipe.",
  "unit": "ppm",
  "zero_note": "0 ppm means the strip matched its 0 ppm color block. It does not mean no ammonia at all, only less than the strip's first step above zero.",
  "outfall_source": "NJDEP stormwater (MS4) outfall inventory, mapsdep.nj.gov/arcgis/rest/services/Applications/MS4_Map/MapServer/5, retrieved 19 December 2026",
  "outfalls": [
   {
-   "short_id": "56093",
-   "outfall_id": "NJG0153028O0056093",
-   "site_label": "350 Riverside Ave",
+   "short_id": "Dock",
+   "outfall_id": null,
+   "site_label": "350 Riverside Ave, at the club dock",
    "municipality": "Rutherford Borough",
    "road": "Riverside Ave",
-   "owner": "Municipality",
-   "type": "Outfall Pipe",
-   "material": "Metal",
-   "shape": "Circular",
-   "receiving": "Stream/River",
-   "njdep_comment": "Pipe close to PR-9. Shot on boat",
-   "lat": 40.83074309,
-   "lon": -74.12063208
+   "owner": null,
+   "type": null,
+   "material": null,
+   "shape": null,
+   "receiving": "Passaic River",
+   "njdep_comment": null,
+   "lat": null,
+   "lon": null,
+   "id_note": "Not in NJDEP's outfall inventory: NJDEP maps no outfall at the dock, and the nearest on this bank is 56093, about 100 m upstream. This pipe was first labelled 56093 by mistake."
   },
   {
    "short_id": "56144",
@@ -37,7 +38,8 @@
    "receiving": "Stream/River",
    "njdep_comment": "Shot at top of wall above pipe opening.",
    "lat": 40.82762758,
-   "lon": -74.12132815
+   "lon": -74.12132815,
+   "id_note": "Matched to NJDEP's map by location by the sampler."
   },
   {
    "short_id": "56143",
@@ -52,45 +54,96 @@
    "receiving": "Stream/River",
    "njdep_comment": "Shot at top of headwall.",
    "lat": 40.8274869,
-   "lon": -74.12138036
+   "lon": -74.12138036,
+   "id_note": "Matched to NJDEP's map by location by the sampler."
   }
  ],
  "readings": [
   {
    "date": "2026-12-13",
    "time": "16:15",
-   "short_id": "56093",
-   "ammonia_ppm": 0
+   "short_id": "Dock",
+   "ammonia_ppm": 0,
+   "flow": "flowing",
+   "water": "pipe flow"
   },
   {
    "date": "2026-12-13",
    "time": "16:15",
    "short_id": "56143",
-   "ammonia_ppm": 0
+   "ammonia_ppm": 0,
+   "flow": "flowing",
+   "water": "pipe flow"
   },
   {
    "date": "2026-12-13",
    "time": "16:15",
    "short_id": "56144",
-   "ammonia_ppm": 0
+   "ammonia_ppm": 0,
+   "flow": "flowing",
+   "water": "pipe flow"
   },
   {
    "date": "2026-12-19",
    "time": "12:40",
-   "short_id": "56093",
-   "ammonia_ppm": 0
+   "short_id": "Dock",
+   "ammonia_ppm": 0,
+   "flow": "not flowing",
+   "water": "standing water in or at the pipe mouth"
   },
   {
    "date": "2026-12-19",
    "time": "12:40",
    "short_id": "56143",
-   "ammonia_ppm": 0
+   "ammonia_ppm": 0,
+   "flow": "not flowing",
+   "water": "standing water in or at the pipe mouth"
   },
   {
    "date": "2026-12-19",
    "time": "12:40",
    "short_id": "56144",
+   "ammonia_ppm": 0,
+   "flow": "not flowing",
+   "water": "standing water in or at the pipe mouth"
+  }
+ ],
+ "tide_source": "NOAA tide predictions, East Rutherford, Passaic River (station 8530403), about 1.9 km upstream of the dock",
+ "benchmark": {
+  "text": "There is no single cutoff. Baltimore City's public works starts tracing a source when stream ammonia reaches 0.3 ppm, about what 1 part sewage in 100 parts water would give. Untreated municipal sewage usually carries about 30 ppm.",
+  "source": "Baltimore City DPW pollution source tracking report, Maryland Department of the Environment, Bacteria TMDL Appendix 3",
+  "url": "https://mde.maryland.gov/programs/water/TMDL/DataCenter/Documents/Bacteria_Appendix_3_Baltimore_City_Report.pdf"
+ },
+ "controls": [
+  {
+   "date": "2026-12-19",
+   "time": "12:40",
+   "kind": "blank",
+   "label": "Blank, bottled drinking water",
    "ammonia_ppm": 0
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:40",
+   "kind": "river",
+   "label": "River water",
+   "ammonia_ppm": 0
+  }
+ ],
+ "visits": [
+  {
+   "date": "2026-12-13",
+   "time": "16:15",
+   "flow": "All three pipes flowing",
+   "tide": "Falling, about 2 hours before low water (predicted low 18:14)",
+   "weather": "No rain since the 1.50 in gauge reading on 7 December"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:40",
+   "flow": "No pipe flowing",
+   "tide": "Rising, about 1.5 hours after low water (predicted low 11:12)",
+   "weather": "2.1 in of rain on 15 December, 0.5 in on 16 December and 0.2 in on 17 December, then none (sampler's report)"
   }
  ]
 }

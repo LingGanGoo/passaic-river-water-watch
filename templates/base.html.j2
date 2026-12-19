@@ -17,15 +17,15 @@
   <div class="wrap">
     <a class='mark' href='/'><img src="/brand/logo.svg" alt="{{ site.name }}" width="248" height="39"></a>
     <div class="station-block">
-      <span>LAST READING <b>{{ commas(latest.ecoli) }} {{ criteria.unit }}</b> &middot; {{ latest.date_long }}</span>
-      <span>UPDATED {{ updated_long }}</span>
+      {% block station_status %}<span>LAST READING <b>{{ commas(latest.ecoli) }} {{ criteria.unit }}</b> &middot; {{ latest.date_long }}</span>
+      <span>UPDATED {{ updated_long }}</span>{% endblock %}
     </div>
   </div>
 </header>
 <nav class="mainnav" aria-label="Site">
   <div class="wrap">
     <ul>{% for id, url, label in site.nav %}<li><a {% if id == nav_page %}aria-current='page' {% endif %}href='{{ url }}'>{{ label }}</a></li>{% endfor %}</ul>
-    <p class="stage">{{ site.season_status }}, {{ season_range }}</p>
+    <p class="stage">{% block stage %}{{ site.season_status }}, {{ season_range }}{% endblock %}</p>
   </div>
 </nav>
 {% block band %}{% endblock %}
@@ -50,7 +50,7 @@
     </div>
     <div class="colophon">
       <span>Station {{ station.id }} &middot; {{ station.latitude }} N, {{ -station.longitude }} W</span>
-      <span>Updated {{ updated_long }}</span>
+      <span>Updated {% block footer_updated %}{{ updated_long }}{% endblock %}</span>
       <span>Readings released under {{ license }}</span>
     </div>
   </div>

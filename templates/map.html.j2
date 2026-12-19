@@ -41,6 +41,37 @@
   <figcaption id="tlNote"></figcaption>
 </figure>
 
+{% if sc %}{% set rr = sc.spearman.rain %}{% set lf = sc.spearman['Little Falls'] %}{% set sd = sc.spearman.Saddle %}{% set lfd = sc.spearman_dry['Little Falls'] %}
+{% set dry = sc.samples|selectattr('rain_class', 'equalto', 'dry')|list %}{% set dry_over = dry|selectattr('ecoli', 'gt', criteria.single_sample)|list|length %}
+{% set hi = sc.samples|selectattr('date', 'equalto', sc.highest_flow)|first %}{% set lo = sc.samples|selectattr('date', 'equalto', sc.lowest_flow)|first %}
+<h2 id="upstream">Upstream or local?</h2>
+<p>If the bacteria mostly came down the Passaic from upstream, readings at the dock should rise and fall with the river's flow. If they come from close by, they should follow local rain instead, and stay high even in dry weeks. This checks each of the {{ word(sc.n) }} readings against both.</p>
+<figure class="fig">
+  <div class="figscroll">{{ source_check_svg }}</div>
+  <figcaption>Each mark is one weekly reading. <b>Left:</b> rain in the 48 hours before the sample. <b>Right:</b> the Passaic's daily mean flow at Little Falls that day. Spearman rho runs from &minus;1 to +1, and 0 means no relationship. Marks that would sit on top of each other are nudged sideways.</figcaption>
+</figure>
+<ul class="bul">
+  <li><strong>E. coli does not follow the river's flow.</strong> The correlation with flow at Little Falls is {{ ('%+.2f' % lf.rho)|replace('-', '&minus;') }}, which is no relationship at all, and with the Saddle River it is {{ ('%+.2f' % sd.rho)|replace('-', '&minus;') }}, which is not significant. In dry weeks alone, more upstream flow went with slightly less E. coli ({{ ('%+.2f' % lfd.rho)|replace('-', '&minus;') }}), also not significant.</li>
+  <li><strong>It leans toward local rain</strong> ({{ ('%+.2f' % rr.rho)|replace('-', '&minus;') }}), but with p = {{ '%.2f' % rr.p }} that is short of the usual 0.05 test. Wet weeks averaged {{ commas(sc.gm.wet.gm) }} {{ criteria.unit }} and dry weeks {{ commas(sc.gm.dry.gm) }} (geometric means).</li>
+  <li><strong>Dry weeks stay high.</strong> {{ word(dry_over, True) }} of the {{ word(dry|length) }} dry weeks were over the {{ criteria.single_sample }} line.</li>
+  <li><strong>The flow extremes say the same.</strong> The highest-flow week, {{ d_noyear_iso(hi.date) }} at {{ commas(hi['Little Falls']) }} cubic feet per second after the season's biggest storm, read {{ commas(hi.ecoli) }}, below the season's geometric mean of {{ commas(sc.gm_all) }}. The lowest-flow week, {{ d_noyear_iso(lo.date) }} at {{ commas(lo['Little Falls']) }}, read {{ commas(lo.ecoli) }}. The tide made little difference: {{ commas(sc.gm.rising.gm) }} on a rising tide and {{ commas(sc.gm.falling.gm) }} on a falling one.</li>
+  <li><strong>Taken together, the pattern points more to sources near the dock than to water from far upstream.</strong> It is a lean, not proof.</li>
+</ul>
+<h3>Limits</h3>
+<ul class="bul">
+  <li>{{ word(sc.n, True) }} readings is a small sample. None of these correlations passes the 0.05 test, and a few new weeks could change them.</li>
+  <li>Little Falls is above Paterson, so Paterson's combined sewer overflows, about 5 miles upstream of the dock in a straight line, enter the river below the gauge. They run when it rains, so the rain result cannot tell them apart from storm drains in Rutherford.</li>
+  <li>The river is tidal here. Water at the dock mixes river water and tide water, and the flow at Little Falls does not say how much of it reached the dock or how long it took.</li>
+  <li>USGS flows for these dates are provisional and may be revised. Rain for the first two weeks is from Teterboro Airport, before the project gauge was installed; three dry weeks use the sampler's report of no rain.</li>
+</ul>
+<h3>Sources for this section</h3>
+<ul class="bul">
+  <li><a class="tx" href="/data/">Passaic River Water Watch dataset, station {{ station.id }}</a>: E. coli field samples only, without the laboratory split samples. Results: <a class="tx" href="/assets/data/source-check.json">source-check.json</a>.</li>
+  <li><a class="tx" href="https://waterdata.usgs.gov/monitoring-location/USGS-01389500/">USGS 01389500, Passaic River at Little Falls</a> and <a class="tx" href="https://waterdata.usgs.gov/monitoring-location/USGS-01391500/">USGS 01391500, Saddle River at Lodi</a>: daily mean discharge, provisional, retrieved {{ d_long_iso(sc.usgs_retrieved_on) }} (<a class="tx" href="/assets/data/usgs-discharge-2026.json">saved copy</a>).</li>
+  <li><a class="tx" href="https://mesonet.agron.iastate.edu/sites/site.php?station=TEB&amp;network=NJ_ASOS">Teterboro Airport ASOS weather station (TEB)</a> for the first two weeks' rain; the project rain gauge near the boathouse after that.</li>
+</ul>
+{% endif %}
+
 <h2 id="outfalls">Outfalls and monitoring stations</h2>
 <p>Mapped discharge points that could reach the dock, loaded live from New Jersey's and the federal government's own databases each time this page opens.</p>
 <div class="status" id="status"></div>

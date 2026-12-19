@@ -318,3 +318,96 @@ def record_plate(week, index, ranges):
         ty += 24
     out.append("</svg>")
     return "".join(out)
+
+
+# rain classes on the source map page: blue steps from the map's sequential scale,
+# and a different marker shape for each so the chart reads without color
+RAIN_CLASS_STYLE = {
+    "dry": ("#A9BFD3", "circle", "DRY, under 0.25 in"),
+    "between": ("#3E6690", "triangle", "BETWEEN, 0.25 to 0.5 in"),
+    "wet": ("#1C3A5C", "square", "WET, 0.5 in or more"),
+}
+
+
+def _marker(shape, cx, cy, fill):
+    if shape == "circle":
+        return (f'<circle cx="{f1(cx)}" cy="{f1(cy)}" r="6.5" fill="{fill}" '
+                f'stroke="{INK}" stroke-width="1.4"/>')
+    if shape == "triangle":
+        pts = f"{f1(cx)},{f1(cy - 7.5)} {f1(cx + 7.5)},{f1(cy + 6)} {f1(cx - 7.5)},{f1(cy + 6)}"
+        return f'<polygon points="{pts}" fill="{fill}" stroke="{INK}" stroke-width="1.4"/>'
+    return (f'<rect x="{f1(cx - 6)}" y="{f1(cy - 6)}" width="12" height="12" fill="{fill}" '
+            f'stroke="{INK}" stroke-width="1.4"/>')
+
+
+def source_check_chart(sc, criteria):
+    """Source map page: E. coli (log) against 48 h rain and against Little Falls flow (log)."""
+    ss = criteria["single_sample"]
+    S = sc["samples"]
+    vmin, vmax = 120, 4000
+    ytop, ybot = 52, 330
+    panels = [  # x0, x1, key, log x?, domain, ticks, title, axis label
+        (70, 352, "rain", False, (0, 1.3), [0, 0.25, 0.5, 0.75, 1.0, 1.25],
+         "AGAINST 48 HOUR RAIN", "48 HOUR RAINFALL, INCHES"),
+        (446, 728, "Little Falls", True, (180, 3200), [200, 500, 1000, 2000],
+         "AGAINST UPSTREAM RIVER FLOW", "PASSAIC AT LITTLE FALLS, CFS, LOG SCALE"),
+    ]
+
+    def Y(v):
+        return ybot - (log10(v) - log10(vmin)) * (ybot - ytop) / (log10(vmax) - log10(vmin))
+
+    out = ['<svg viewBox="0 0 760 452" role="img" aria-label="Two panels. E. coli on a log scale '
+           'against 48 hour rainfall, and against Passaic River flow at Little Falls, '
+           'with dry, in-between and wet weeks marked by color and shape and the 235 line dashed">']
+    labels = {sc["highest_flow"]: "highest flow", sc["lowest_flow"]: "lowest flow"}
+    for x0, x1, key, logx, (lo, hi), ticks, title, axis in panels:
+        def X(v):
+            if logx:
+                return x0 + (log10(v) - log10(lo)) * (x1 - x0) / (log10(hi) - log10(lo))
+            return x0 + (v - lo) * (x1 - x0) / (hi - lo)
+        r = sc["spearman"][key]
+        out.append(text(x0, 18, title, size=10.5, fill=INK, weight=600, spacing="0.07em"))
+        out.append(text(x0, 34, f"Spearman rho {r['rho']:+.2f}, p = {r['p']:.2f}, n = {r['n']}",
+                        font=SANS, size=11, fill=INK))
+        for d in (200, 500, 1000, 2000):
+            y = f1(Y(d))
+            out.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{GRID}" stroke-width="1"/>')
+            out.append(text(f1(x0 - 8), f1(Y(d) + 3.5), commas(d), anchor="end"))
+        y235 = f1(Y(ss))
+        out.append(f'<line x1="{x0}" y1="{y235}" x2="{x1}" y2="{y235}" stroke="{RED}" '
+                   f'stroke-width="1.6" stroke-dasharray="6 4"/>')
+        out.append(text(f1(x1 - 2), f1(Y(ss) + 14), f"{ss}", size=10, fill=RED, anchor="end"))
+        out.append(f'<line x1="{x0}" y1="{ytop}" x2="{x0}" y2="{ybot}" stroke="{INK}" stroke-width="1.2"/>')
+        out.append(f'<line x1="{x0}" y1="{ybot}" x2="{x1}" y2="{ybot}" stroke="{INK}" stroke-width="1.2"/>')
+        for t in ticks:
+            xt = f1(X(t))
+            out.append(f'<line x1="{xt}" y1="{ybot}" x2="{xt}" y2="{ybot + 5}" stroke="{INK}" stroke-width="1.2"/>')
+            out.append(text(xt, f1(ybot + 18), f"{t:.2f}" if not logx else commas(t), anchor="middle"))
+        out.append(text(x0, f1(ybot + 36), axis, spacing="0.07em"))
+        placed = []
+        for s in sorted(S, key=lambda s: s["rain_class"] == "dry"):   # dry last, on top
+            fill, shape, _ = RAIN_CLASS_STYLE[s["rain_class"]]
+            cx, cy = X(s[key]), Y(s["ecoli"])
+            # a mark that would land on top of another is nudged right so both show
+            while any(abs(cx - px) < 5 and abs(cy - py) < 5 for px, py in placed):
+                cx += 7
+            placed.append((cx, cy))
+            out.append(_marker(shape, cx, cy, fill))
+            if logx and s["date"] in labels:
+                d = s["date"]
+                lab = f"{int(d[8:]):d} {['Aug','Sep','Oct','Nov','Dec'][int(d[5:7]) - 8]}, {labels[d]}"
+                anchor = "end" if cx > x1 - 120 else "start"
+                out.append(text(f1(cx + (8 if anchor == "end" else -8)), f1(cy + 22), lab,
+                                font=SANS, size=10.5, fill=INK, anchor=anchor))
+    out.append(f'<text x="-{ybot}" y="14" transform="rotate(-90)" font-family="{MONO}" '
+               f'font-size="10" fill="{MUT}" letter-spacing="0.08em">E. COLI, CFU/100 mL, LOG SCALE</text>')
+    out.append(f'<line x1="70" y1="392" x2="728" y2="392" stroke="{GRID}" stroke-width="1"/>')
+    for gx, cls in zip((70, 290, 520), ("dry", "between", "wet")):
+        fill, shape, label = RAIN_CLASS_STYLE[cls]
+        n = sum(1 for s in S if s["rain_class"] == cls)
+        out.append(_marker(shape, gx + 7, 412, fill))
+        out.append(text(gx + 22, 416, f"{label} ({n})", spacing="0.06em"))
+    out.append(f'<line x1="70" y1="436" x2="96" y2="436" stroke="{RED}" stroke-width="1.6" stroke-dasharray="6 4"/>')
+    out.append(text(104, 440, f"{ss} CFU/100 mL, the single-sample line", font=SANS, size=10.5, fill=INK))
+    out.append("</svg>")
+    return "".join(out)

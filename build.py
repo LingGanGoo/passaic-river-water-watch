@@ -317,6 +317,14 @@ def main():
         if vals:
             ranges[key] = (0 if key == "rain" else min(vals), max(vals))
 
+    # upstream-or-local check, written by analysis/source_check.py; left off the page if missing
+    # or if it no longer covers every week (rerun the script after adding a week)
+    sc_path = ROOT / "data" / "source-check.json"
+    source_check = json.loads(sc_path.read_text()) if sc_path.exists() else None
+    if source_check and source_check["n"] != len(weeks):
+        print(f"source-check.json covers {source_check['n']} weeks, dataset has {len(weeks)}: "
+              "rerun analysis/source_check.py")
+        source_check = None
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=False)
     env.globals.update(
         site=site,
@@ -344,6 +352,10 @@ def main():
         },
         weekday=lambda d: d.strftime("%A"),
         ammonia=load_ammonia(dataset["station"]),
+        sc=source_check,
+        d_noyear_iso=lambda iso: d_noyear(date.fromisoformat(iso)),
+        d_long_iso=lambda iso: d_long(date.fromisoformat(iso)),
+        source_check_svg=charts.source_check_chart(source_check, criteria) if source_check else None,
         ammonia_shade=ammonia_shade,
         build_id=f"{datetime.now():%Y%m%d%H%M}",
     )
@@ -370,7 +382,7 @@ def main():
     # publish the dataset itself from data/, the single source of truth
     pub = DIST / "assets" / "data"
     pub.mkdir(parents=True, exist_ok=True)
-    for pattern in ("rutherford-reach-*.*", "rain-log.*", "ammonia-*.json"):
+    for pattern in ("rutherford-reach-*.*", "rain-log.*", "ammonia-*.json", "source-check.json", "usgs-discharge-*.json"):
         for f in (ROOT / "data").glob(pattern):
             shutil.copy(f, pub / f.name)
     write_ammonia_csv(pub)

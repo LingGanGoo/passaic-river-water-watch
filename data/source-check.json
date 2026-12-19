@@ -1,0 +1,291 @@
+{
+ "n": 16,
+ "first": "2026-08-23",
+ "last": "2026-12-13",
+ "usgs_retrieved_on": "2026-12-19",
+ "samples": [
+  {
+   "date": "2026-08-23",
+   "time": "17:45",
+   "tide_stage": "high",
+   "ecoli": 1230.0,
+   "rain": 0.54,
+   "Little Falls": 1390.0,
+   "Little Falls_qual": "P",
+   "Saddle": 237.0,
+   "Saddle_qual": "A",
+   "rain_class": "wet",
+   "tide_dir": "high/slack"
+  },
+  {
+   "date": "2026-08-31",
+   "time": "08:45",
+   "tide_stage": "flood, near high",
+   "ecoli": 1620.0,
+   "rain": 0.03,
+   "Little Falls": 703.0,
+   "Little Falls_qual": "P",
+   "Saddle": 74.9,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "rising"
+  },
+  {
+   "date": "2026-09-06",
+   "time": "17:45",
+   "tide_stage": "ebb, near high",
+   "ecoli": 270.0,
+   "rain": 0.0,
+   "Little Falls": 926.0,
+   "Little Falls_qual": "P",
+   "Saddle": 73.8,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-09-13",
+   "time": "17:45",
+   "tide_stage": "low, ebbing; water level elevated by flooding",
+   "ecoli": 2950.0,
+   "rain": 1.2,
+   "Little Falls": 2360.0,
+   "Little Falls_qual": "P",
+   "Saddle": 1120.0,
+   "Saddle_qual": "P",
+   "rain_class": "wet",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-09-20",
+   "time": "17:45",
+   "tide_stage": "ebb, near high",
+   "ecoli": 530.0,
+   "rain": 0.28,
+   "Little Falls": 941.0,
+   "Little Falls_qual": "P",
+   "Saddle": 102.0,
+   "Saddle_qual": "P",
+   "rain_class": "between",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-10-02",
+   "time": "07:05",
+   "tide_stage": "ebb, low",
+   "ecoli": 610.0,
+   "rain": 0.0,
+   "Little Falls": 1040.0,
+   "Little Falls_qual": "P",
+   "Saddle": 94.3,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-10-11",
+   "time": "17:45",
+   "tide_stage": "low, rising",
+   "ecoli": 940.0,
+   "rain": 0.58,
+   "Little Falls": 697.0,
+   "Little Falls_qual": "P",
+   "Saddle": 452.0,
+   "Saddle_qual": "P",
+   "rain_class": "wet",
+   "tide_dir": "rising"
+  },
+  {
+   "date": "2026-10-18",
+   "time": "17:00",
+   "tide_stage": "high, ebbing",
+   "ecoli": 850.0,
+   "rain": 0.34,
+   "Little Falls": 1130.0,
+   "Little Falls_qual": "P",
+   "Saddle": 86.1,
+   "Saddle_qual": "P",
+   "rain_class": "between",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-10-26",
+   "time": "07:15",
+   "tide_stage": "near high, flooding",
+   "ecoli": 550.0,
+   "rain": 0.0,
+   "Little Falls": 362.0,
+   "Little Falls_qual": "P",
+   "Saddle": 69.6,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "rising"
+  },
+  {
+   "date": "2026-11-01",
+   "time": "17:45",
+   "tide_stage": "lowish, ebbing",
+   "ecoli": 1450.0,
+   "rain": 0.0,
+   "Little Falls": 290.0,
+   "Little Falls_qual": "P",
+   "Saddle": 63.9,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-11-09",
+   "time": "07:20",
+   "tide_stage": "high, flooding",
+   "ecoli": 250.0,
+   "rain": 0.08,
+   "Little Falls": 225.0,
+   "Little Falls_qual": "P",
+   "Saddle": 64.7,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "rising"
+  },
+  {
+   "date": "2026-11-15",
+   "time": "16:15",
+   "tide_stage": "mid, ebbing",
+   "ecoli": 850.0,
+   "rain": 0.14,
+   "Little Falls": 889.0,
+   "Little Falls_qual": "P",
+   "Saddle": 94.4,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-11-22",
+   "time": "16:15",
+   "tide_stage": "near high, flooding",
+   "ecoli": 850.0,
+   "rain": 0.0,
+   "Little Falls": 223.0,
+   "Little Falls_qual": "P",
+   "Saddle": 66.1,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "rising"
+  },
+  {
+   "date": "2026-11-29",
+   "time": "16:10",
+   "tide_stage": "low, ebbing",
+   "ecoli": 600.0,
+   "rain": 0.0,
+   "Little Falls": 2670.0,
+   "Little Falls_qual": "P",
+   "Saddle": 113.0,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "falling"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:00",
+   "tide_stage": "lowish, flooding",
+   "ecoli": 750.0,
+   "rain": 0.41,
+   "Little Falls": 1380.0,
+   "Little Falls_qual": "P",
+   "Saddle": 96.4,
+   "Saddle_qual": "P",
+   "rain_class": "between",
+   "tide_dir": "rising"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "15:45",
+   "tide_stage": "lowish, ebbing",
+   "ecoli": 180.0,
+   "rain": 0.0,
+   "Little Falls": 1170.0,
+   "Little Falls_qual": "P",
+   "Saddle": 86.0,
+   "Saddle_qual": "P",
+   "rain_class": "dry",
+   "tide_dir": "falling"
+  }
+ ],
+ "spearman": {
+  "rain": {
+   "rho": 0.4680669111225624,
+   "p": 0.06748119385757581,
+   "p_perm": 0.07028929710702893,
+   "n": 16
+  },
+  "Little Falls": {
+   "rho": 0.04129811478408918,
+   "p": 0.8793005034426626,
+   "p_perm": 0.8804711952880471,
+   "n": 16
+  },
+  "Saddle": {
+   "rho": 0.2920366688303449,
+   "p": 0.2724069774672312,
+   "p_perm": 0.27140728592714075,
+   "n": 16
+  }
+ },
+ "spearman_dry": {
+  "Little Falls": {
+   "rho": -0.3039527718400323,
+   "p": 0.39320111514329725,
+   "p_perm": 0.3953960460395396,
+   "n": 10
+  },
+  "Saddle": {
+   "rho": -0.042553388057604516,
+   "p": 0.9070828390046639,
+   "p_perm": 0.9100808991910081,
+   "n": 10
+  }
+ },
+ "gm": {
+  "dry": {
+   "gm": 577.8486355103138,
+   "n": 10,
+   "min": 180.0,
+   "max": 1620.0
+  },
+  "between": {
+   "gm": 696.4960956411962,
+   "n": 3,
+   "min": 530.0,
+   "max": 850.0
+  },
+  "wet": {
+   "gm": 1505.2835894919988,
+   "n": 3,
+   "min": 940.0,
+   "max": 2950.0
+  },
+  "falling": {
+   "gm": 675.1186750323975,
+   "n": 9,
+   "min": 180.0,
+   "max": 2950.0
+  },
+  "rising": {
+   "gm": 714.8873724702654,
+   "n": 6,
+   "min": 250.0,
+   "max": 1620.0
+  },
+  "high/slack": {
+   "gm": 1229.9999999999998,
+   "n": 1,
+   "min": 1230.0,
+   "max": 1230.0
+  }
+ },
+ "gm_all": 716.117847416638,
+ "highest_flow": "2026-11-29",
+ "lowest_flow": "2026-11-22"
+}

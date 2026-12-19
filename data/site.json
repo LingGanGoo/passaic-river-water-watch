@@ -37,6 +37,11 @@
       "Source map"
     ],
     [
+      "ammonia",
+      "/ammonia/",
+      "Ammonia"
+    ],
+    [
       "data",
       "/data/",
       "Data"

@@ -1,0 +1,96 @@
+{
+ "dataset": "Rutherford Reach stormwater outfall ammonia screening, 2026-2027",
+ "publisher": "Passaic River Water Watch",
+ "author": "Haolin Li",
+ "license": "CC BY 4.0",
+ "released": "2026-12-19",
+ "method": "API ammonia test strips. Water taken from the flow out of each outfall pipe.",
+ "unit": "ppm",
+ "zero_note": "0 ppm means the strip matched its 0 ppm color block. It does not mean no ammonia at all, only less than the strip's first step above zero.",
+ "outfall_source": "NJDEP stormwater (MS4) outfall inventory, mapsdep.nj.gov/arcgis/rest/services/Applications/MS4_Map/MapServer/5, retrieved 19 December 2026",
+ "outfalls": [
+  {
+   "short_id": "56093",
+   "outfall_id": "NJG0153028O0056093",
+   "site_label": "350 Riverside Ave",
+   "municipality": "Rutherford Borough",
+   "road": "Riverside Ave",
+   "owner": "Municipality",
+   "type": "Outfall Pipe",
+   "material": "Metal",
+   "shape": "Circular",
+   "receiving": "Stream/River",
+   "njdep_comment": "Pipe close to PR-9. Shot on boat",
+   "lat": 40.83074309,
+   "lon": -74.12063208
+  },
+  {
+   "short_id": "56144",
+   "outfall_id": "NJG0153028O0056144",
+   "site_label": "Van Winkle Park, nearer the boathouse",
+   "municipality": "Rutherford Borough",
+   "road": "Riverside Ave",
+   "owner": "Municipality",
+   "type": "Outfall Pipe",
+   "material": "Concrete",
+   "shape": "Circular",
+   "receiving": "Stream/River",
+   "njdep_comment": "Shot at top of wall above pipe opening.",
+   "lat": 40.82762758,
+   "lon": -74.12132815
+  },
+  {
+   "short_id": "56143",
+   "outfall_id": "NJG0153028O0056143",
+   "site_label": "Van Winkle Park",
+   "municipality": "Rutherford Borough",
+   "road": "Riverside Ave",
+   "owner": "Municipality",
+   "type": "Outfall Pipe",
+   "material": "Concrete",
+   "shape": "Circular",
+   "receiving": "Stream/River",
+   "njdep_comment": "Shot at top of headwall.",
+   "lat": 40.8274869,
+   "lon": -74.12138036
+  }
+ ],
+ "readings": [
+  {
+   "date": "2026-12-13",
+   "time": "16:15",
+   "short_id": "56093",
+   "ammonia_ppm": 0
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:15",
+   "short_id": "56143",
+   "ammonia_ppm": 0
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:15",
+   "short_id": "56144",
+   "ammonia_ppm": 0
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:40",
+   "short_id": "56093",
+   "ammonia_ppm": 0
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:40",
+   "short_id": "56143",
+   "ammonia_ppm": 0
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:40",
+   "short_id": "56144",
+   "ammonia_ppm": 0
+  }
+ ]
+}

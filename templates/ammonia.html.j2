@@ -1,0 +1,81 @@
+{% extends 'base.html.j2' %}
+{% set title = "Ammonia | " ~ site.name %}
+{% set description = "Ammonia measured in the flow from the stormwater outfall pipes beside the Nereid dock, on a map with the other mapped outfalls nearby." %}
+{% set am = ammonia %}
+
+{% block head %}<link rel="stylesheet" href="/map/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/map/map.css?v={{ build_id }}">{% endblock %}
+
+{% block main %}<div class="grid">
+<div class="full">
+<span class="kicker">Riverside Ave outfalls &middot; ammonia</span>
+<h1>Ammonia at the outfall pipes</h1>
+<p class="lede">Stormwater pipes along Riverside Ave empty into the river beside the dock. Sewage carries a lot of ammonia and rainwater carries very little, so ammonia in the flow from a storm pipe can be a sign that sewage is getting into it. These are spot checks with test strips, taken from the water coming out of each pipe.</p>
+
+<dl class="mapstats">
+  <div><dt>Readings</dt><dd>{{ am.n }}<small>{{ word(am.outfalls|length) }} pipes on {{ word(am.days|length) }} days</small></dd></div>
+  <div><dt>Highest reading</dt><dd>{{ '%g' % am.max }} {{ am.unit }}<small>{% if am.all_zero %}every strip read 0{% else %}see the heat map{% endif %}</small></dd></div>
+  <div><dt>Pipes sampled</dt><dd>{{ am.outfalls|length }}<small>NJDEP-mapped outfalls, Rutherford</small></dd></div>
+  <div><dt>Nearest sewer overflow</dt><dd>3.7 mi<small>Kearny, downstream; none in Rutherford</small></dd></div>
+</dl>
+
+<h2 id="heatmap">Pipe by day</h2>
+<p>Each cell is one test strip reading from one pipe. Darker means more ammonia. Pipes run north to south, the order you pass them rowing downstream.</p>
+<div class="figscroll"><div class="hm" role="table" aria-label="Ammonia by outfall pipe and sampling day" style="grid-template-columns: 190px repeat({{ am.days|length }}, minmax(110px, 1fr))">
+  <div class="ch" role="columnheader"></div>
+  {% for d in am.days %}<div class="ch" role="columnheader"><b>{{ d.label }}</b><br>{{ d.time }}</div>{% endfor %}
+  {% for row in am.grid %}
+  <div class="rh" role="rowheader"><b>{{ row.outfall.short_id }}</b><span>{{ row.outfall.site_label }}</span></div>
+  {% for v in row.cells %}{% set s = ammonia_shade(v) %}{% if v is none %}<div class="cell empty" role="cell">not sampled</div>{% else %}<div class="cell" role="cell" style="background: var(--seq{{ s }}); color: var({{ '--paper' if s >= 3 else '--ink' }})" aria-label="{{ row.outfall.short_id }}, {{ am.days[loop.index0].label }}: {{ '%g' % v }} {{ am.unit }}"><span class="v">{{ '%g' % v }}</span><span class="n">{{ am.unit }}</span></div>{% endif %}{% endfor %}
+  {% endfor %}
+</div></div>
+<div class="ramp"><span>0</span><span class="bar" aria-hidden="true"></span><span>6 {{ am.unit }} and over</span></div>
+<p class="note">{% if am.all_zero %}Every reading so far is 0 {{ am.unit }}, so every cell is the lightest shade. {% endif %}{{ am.zero_note }} With three pipes, the readings are shown as a grid rather than a smoothed heat map: smoothing between three points would draw ammonia in places nobody tested.</p>
+
+<h2 id="map-h">Where the pipes are</h2>
+<p>The three sampled pipes are squares, shaded like the grid. The dock is between 56093 and 56144; its exact spot is left off on purpose, as everywhere on this site. The small dots are the other stormwater outfalls NJDEP has mapped nearby, loaded live from its inventory each time this page opens.</p>
+<div class="status" id="status"></div>
+<div id="map" aria-label="Map of the sampled outfall pipes and other mapped outfalls near the dock"></div>
+<div class="maplegend">
+  <span><i class="k stn"></i>Sampled pipe, shaded by latest ammonia</span>
+  <span><i class="k ms4"></i>Other stormwater outfall</span>
+</div>
+
+<h2 id="pipes">The pipes</h2>
+<p class="note">Details are NJDEP's, from its stormwater outfall inventory. Distance is straight-line from the published station point, which is rounded to two decimal places, so it is approximate.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Site</th><th>NJDEP outfall ID</th><th>Where</th><th>Pipe</th><th>NJDEP note</th><th class="n">From station, m</th></tr></thead>
+<tbody>{% for o in am.outfalls %}
+<tr><td class="tid">{{ o.short_id }}</td><td class="tid">{{ o.outfall_id }}</td><td>{{ o.site_label }}, {{ o.road }}, {{ o.municipality }}</td><td>{{ o.material }}, {{ o.shape|lower }}, owned by the {{ o.owner|lower }}</td><td class="wrap">{{ o.njdep_comment }}</td><td class="n">{{ '%d' % o.dist_m }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<h2 id="research">What the maps say about pipes here</h2>
+<ul class="bul">
+  <li><strong>The sampled pipes are Rutherford storm drains.</strong> NJDEP lists all three as municipal outfall pipes on Riverside Ave that discharge to the river. Rutherford has five more mapped within about half a mile: 56094, 56095 and 56096 to the north, and 55811 and 55812 to the south.</li>
+  <li><strong>The far bank has its own outfalls.</strong> NJDEP maps a line of Clifton outfalls on the opposite bank, some within about 100 m of the dock, and Passaic outfalls along River Drive further north.</li>
+  <li><strong>No combined sewer overflows are close.</strong> None of the 60 combined sewer overflows NJDEP maps between Paterson and Newark Bay is in Rutherford. The closest is in Kearny, about 3.7 miles downstream, and the closest upstream is in Paterson, about 5 miles away in a straight line.</li>
+  <li><strong>So a storm pipe here should carry only rainwater.</strong> Water flowing from one in dry weather, or carrying ammonia, would be worth reporting to the borough, because it can mean a sewer line is leaking into the storm drain or is connected to it by mistake.</li>
+</ul>
+
+<h2 id="limits">What this can and cannot show</h2>
+<ul class="bul">
+  <li>Test strips are a screening tool. They show whether ammonia is roughly absent or clearly present. They do not give a laboratory number.</li>
+  <li>A 0 means less than the strip's first step above zero, not no ammonia at all.</li>
+  <li>{{ am.n }} readings on {{ word(am.days|length) }} days are a snapshot. A leak or wrong connection can come and go, so a clean reading does not clear a pipe for good.</li>
+  <li>Ammonia also comes from fertilizer and animal waste, so a high reading would be a reason to look further, not proof of sewage.</li>
+  <li>These readings are separate from the E. coli record. Nothing on the other pages of this site is based on them.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul class="bul">
+  <li>Ammonia readings: <a class="tx" href="/assets/data/ammonia-2026.csv">ammonia-2026.csv</a> &middot; <a class="tx" href="/assets/data/ammonia-2026.json">ammonia-2026.json</a>, {{ license }}.</li>
+  <li><a class="tx" href="https://mapsdep.nj.gov/arcgis/rest/services/Applications/MS4_Map/MapServer/5">NJDEP stormwater (MS4) outfall inventory</a>, retrieved 19 December 2026</li>
+  <li><a class="tx" href="https://mapsdep.nj.gov/arcgis/rest/services/Features/Utilities/MapServer/0">NJDEP combined sewer overflow outfalls</a>, retrieved 19 December 2026</li>
+  <li>Base map &copy; <a class="tx" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Map library: Leaflet 1.9.4 (BSD-2-Clause).</li>
+</ul>
+</div>
+</div>
+<script type="application/json" id="amData">{{ am.page_json }}</script>{% endblock %}
+
+{% block scripts %}<script src="/map/vendor/leaflet/leaflet.js"></script>
+<script src="/ammonia/app.js?v={{ build_id }}"></script>{% endblock %}

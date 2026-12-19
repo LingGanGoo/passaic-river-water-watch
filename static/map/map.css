@@ -69,3 +69,8 @@ table.tbl td.tid { font-family: var(--mono); font-size: 12.5px; white-space: now
   .hm .cell .v { font-size: 16px; }
   #map { height: 420px; }
 }
+
+/* ammonia page: pipe labels on the map */
+.am-label { font-family: var(--mono); font-size: 11px; font-weight: 600; border-radius: 0; padding: 1px 5px; box-shadow: none; border: 1px solid var(--ink); }
+.am-label::before { display: none; }
+.hm .rh span { font-size: 12px; }

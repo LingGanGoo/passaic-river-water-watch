@@ -227,6 +227,36 @@ def season_stats(weeks, criteria):
     }
 
 
+def load_ammonia(station):
+    """Outfall ammonia screening: one row per pipe, one column per sampling day."""
+    am = json.loads((ROOT / "data" / "ammonia-2026.json").read_text())
+    rad = math.pi / 180
+    for o in am["outfalls"]:
+        dy = (o["lat"] - station["latitude"]) * 111_000
+        dx = (o["lon"] - station["longitude"]) * 111_000 * math.cos(station["latitude"] * rad)
+        o["dist_m"] = round(math.hypot(dx, dy), -1)
+    # north to south, the order a rower passes them going downstream
+    am["outfalls"].sort(key=lambda o: -o["lat"])
+    days = sorted({(r["date"], r["time"]) for r in am["readings"]})
+    cell = {(r["short_id"], r["date"]): r["ammonia_ppm"] for r in am["readings"]}
+    am["days"] = [{"date": d, "time": t, "label": d_noyear(date.fromisoformat(d))} for d, t in days]
+    am["grid"] = [{"outfall": o, "cells": [cell.get((o["short_id"], d)) for d, _ in days]}
+                  for o in am["outfalls"]]
+    vals = [r["ammonia_ppm"] for r in am["readings"]]
+    am["n"] = len(vals)
+    am["all_zero"] = bool(vals) and all(v == 0 for v in vals)
+    am["max"] = max(vals) if vals else None
+    am["page_json"] = json.dumps({k: am[k] for k in ("unit", "outfalls", "readings", "days")})
+    return am
+
+
+def ammonia_shade(v, top=6.0):
+    """Index into the five --seq tokens for an ammonia value, 0 to 6 ppm and over."""
+    if v is None:
+        return None
+    return min(4, math.ceil(v / top * 4)) if v > 0 else 0
+
+
 def main():
     dataset = json.loads((ROOT / "data" / "rutherford-reach-wq-2026.json").read_text())
     editorial = json.loads((ROOT / "data" / "editorial.json").read_text())
@@ -295,6 +325,8 @@ def main():
                               for i, w in enumerate(weeks)},
         },
         weekday=lambda d: d.strftime("%A"),
+        ammonia=load_ammonia(dataset["station"]),
+        ammonia_shade=ammonia_shade,
         build_id=f"{datetime.now():%Y%m%d%H%M}",
     )
 
@@ -306,6 +338,7 @@ def main():
         "data": "data",
         "about": "about",
         "map": "map",
+        "ammonia": "ammonia",
     }
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -319,9 +352,10 @@ def main():
     # publish the dataset itself from data/, the single source of truth
     pub = DIST / "assets" / "data"
     pub.mkdir(parents=True, exist_ok=True)
-    for pattern in ("rutherford-reach-*.*", "rain-log.*"):
+    for pattern in ("rutherford-reach-*.*", "rain-log.*", "ammonia-*.json"):
         for f in (ROOT / "data").glob(pattern):
             shutil.copy(f, pub / f.name)
+    write_ammonia_csv(pub)
     print(f"copied static assets + dataset -> dist/  [{datetime.now():%H:%M:%S}]")
     write_map_data(dataset)
 
@@ -369,6 +403,20 @@ def write_map_data(dataset):
     dest = DIST / "map" / "data.json"
     dest.write_text(json.dumps(out, indent=1))
     print(f"built {dest.relative_to(ROOT)}  ({len(events)} samples)")
+
+
+def write_ammonia_csv(pub):
+    """CSV twin of the ammonia JSON, one row per reading with its outfall's details."""
+    am = json.loads((ROOT / "data" / "ammonia-2026.json").read_text())
+    by_id = {o["short_id"]: o for o in am["outfalls"]}
+    cols = ["date", "time", "outfall_id", "site_label", "latitude", "longitude", "ammonia_ppm", "method"]
+    lines = [",".join(cols)]
+    for r in am["readings"]:
+        o = by_id[r["short_id"]]
+        row = [r["date"], r["time"], o["outfall_id"], o["site_label"], f"{o['lat']}", f"{o['lon']}",
+               f"{r['ammonia_ppm']:g}", am["method"]]
+        lines.append(",".join(f'"{v}"' if ("," in v or '"' in v) else v for v in (s.replace('"', '""') for s in row)))
+    (pub / "ammonia-2026.csv").write_text("\n".join(lines) + "\n")
 
 
 def a_index(a):

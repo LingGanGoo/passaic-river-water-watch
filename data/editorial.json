@@ -64,6 +64,10 @@
     {
       "id": "w16",
       "say": "At 180 CFU/100 mL this is the first reading of the season below the 235 single-sample line, and so the first yellow week. It is still above the 126 geometric mean criterion. One yellow week does not change the season picture: the other fifteen are all red. The 48 hour antecedent rain is recorded as 0.00 in on the sampler’s report of no rain after the gauge read 1.50 in at 7:40 on 7 December, six days before the sample. Water temperature fell to 6.6 C (43.9 F), the coldest of the season, and turbidity read 110 cm in a 120 cm tube, the clearest of the season. The tide was lowish and ebbing. Plate counts (10 and 8) are the sampler’s own; at counts this low, each colony moves the result by 10 CFU/100 mL."
+    },
+    {
+      "id": "w17",
+      "say": "At 180 CFU/100 mL this matches last week and is the second yellow week in a row. It is below the 235 single-sample line but still above the 126 geometric mean criterion; the other fifteen readings are all red. The 48 hour antecedent rain is recorded as 0.00 in on the sampler’s report of no rain after the 0.20 in gauge reading on 17 December. The gauge had also read 2.10 in on 15 December and 0.50 in on 16 December, outside the window. Water temperature fell to 5.4 C (41.7 F), the coldest of the season, and turbidity read 116 cm in a 120 cm tube, the clearest of the season. The tide was high and still coming in. Plate counts (8 and 10) are the sampler’s own; at counts this low, each colony moves the result by 10 CFU/100 mL."
     }
   ],
   "advisories": []

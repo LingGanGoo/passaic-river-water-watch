@@ -1,7 +1,7 @@
 {
  "source": "USGS Water Services daily values, parameter 00060 (discharge, cubic feet per second), statistic 00003 (daily mean)",
- "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01389500,01391500&parameterCd=00060&statCd=00003&startDT=2026-08-20&endDT=2026-12-19",
- "retrieved_on": "2026-12-19",
+ "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01389500,01391500&parameterCd=00060&statCd=00003&startDT=2026-08-20&endDT=2026-12-20",
+ "retrieved_on": "2026-12-21",
  "note": "P = provisional, subject to revision; A = approved",
  "sites": {
   "01389500": {
@@ -489,6 +489,14 @@
     },
     "2026-12-18": {
      "cfs": 3470.0,
+     "qual": "P"
+    },
+    "2026-12-19": {
+     "cfs": 3240.0,
+     "qual": "P"
+    },
+    "2026-12-20": {
+     "cfs": 2910.0,
      "qual": "P"
     }
    }
@@ -978,6 +986,14 @@
     },
     "2026-12-18": {
      "cfs": 153.0,
+     "qual": "P"
+    },
+    "2026-12-19": {
+     "cfs": 135.0,
+     "qual": "P"
+    },
+    "2026-12-20": {
+     "cfs": 124.0,
      "qual": "P"
     }
    }

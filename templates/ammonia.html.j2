@@ -25,7 +25,7 @@
 </dl>
 
 <h2 id="heatmap">Pipe by day</h2>
-<p>Each cell is one test strip reading. Darker means more ammonia. The dock pipe comes first, then the others north to south, the order you pass them rowing downstream. Under each reading is whether the pipe was flowing. The last rows are checks: a strip dipped in bottled water, which should read 0, and one dipped in the river.</p>
+<p>Each cell is one test strip reading. Darker means more ammonia. The dock pipe comes first, then the others north to south, the order you pass them rowing downstream. Under each reading is whether the pipe was flowing. The last rows are checks: a strip dipped in bottled water, which should read 0, and one dipped in the river. They were done on 19 December only.</p>
 <div class="figscroll"><div class="hm" role="table" aria-label="Ammonia by outfall pipe and sampling day" style="grid-template-columns: 190px repeat({{ am.days|length }}, minmax(150px, 1fr))">
   <div class="ch" role="columnheader"></div>
   {% for d in am.days %}<div class="ch" role="columnheader"><b>{{ d.label }}</b><br>{{ d.time }}</div>{% endfor %}
@@ -49,10 +49,10 @@
 <tr><td class="tid">{{ d.label }}, {{ d.time }}</td><td>{{ d.visit.flow }}</td><td>{{ d.visit.tide }}</td><td class="wrap">{{ d.visit.weather }}</td></tr>{% endif %}{% endfor %}
 </tbody></table></div>
 <ul class="bul">
-  <li><strong>Flow is the biggest thing so far.</strong> All three pipes were running on 13 December, about six days after the last rain. On 19 December none was running, even though nearly 3 inches had fallen two to four days before.</li>
-  <li><strong>The tide may explain it.</strong> These pipes open at river level, and the river here rises and falls about 5 feet with the tide. River water can back up into a pipe as the tide comes in and drain out as it goes out. The pipes were running on a falling tide and still on a rising one.</li>
+  <li><strong>Flow is the biggest thing so far.</strong> All three pipes were running on 13 December, about six days after the last rain. On 19 and 20 December none was running, even though the gauge had collected nearly 3 inches between 15 and 17 December.</li>
+  <li><strong>The tide may explain it.</strong> These pipes open at river level, and the river here rises and falls about 5 feet with the tide. River water can back up into a pipe as the tide comes in and drain out as it goes out. The pipes were running on the one visit with a falling tide and still on both visits with a rising one.</li>
   <li><strong>Flow in dry weather is what inspectors look for</strong>, because it can mean water other than rain is getting into the pipe. Visits at different points in the tide, noting flow each time, are the way to tell tide water from anything else.</li>
-  <li><strong>The 19 December readings are from still water</strong> sitting in or at the mouth of each pipe, not from flow, so they say less about what comes down the pipe than the 13 December readings.</li>
+  <li><strong>The 19 and 20 December readings are from still water</strong> sitting in or at the mouth of each pipe, not from flow, so they say less about what comes down the pipe than the 13 December readings.</li>
 </ul>
 
 <h2 id="benchmark">How high is high?</h2>

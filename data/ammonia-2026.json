@@ -3,8 +3,8 @@
  "publisher": "Passaic River Water Watch",
  "author": "Haolin Li",
  "license": "CC BY 4.0",
- "released": "2026-12-19",
- "method": "API ammonia test strips (0 to 6 ppm), each read after the time printed on the bottle. On 13 December every pipe was flowing and the water came from that flow. On 19 December no pipe was flowing, so the water was what sat in or at the mouth of each pipe.",
+ "released": "2026-12-21",
+ "method": "API ammonia test strips (0 to 6 ppm), each read after the time printed on the bottle. On 13 December every pipe was flowing and the water came from that flow. On 19 and 20 December no pipe was flowing, so the water was what sat in or at the mouth of each pipe.",
  "unit": "ppm",
  "zero_note": "0 ppm means the strip matched its 0 ppm color block. It does not mean no ammonia at all, only less than the strip's first step above zero.",
  "outfall_source": "NJDEP stormwater (MS4) outfall inventory, mapsdep.nj.gov/arcgis/rest/services/Applications/MS4_Map/MapServer/5, retrieved 19 December 2026",
@@ -106,6 +106,30 @@
    "ammonia_ppm": 0,
    "flow": "not flowing",
    "water": "standing water in or at the pipe mouth"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:15",
+   "short_id": "Dock",
+   "ammonia_ppm": 0,
+   "flow": "not flowing",
+   "water": "standing water in or at the pipe mouth"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:15",
+   "short_id": "56143",
+   "ammonia_ppm": 0,
+   "flow": "not flowing",
+   "water": "standing water in or at the pipe mouth"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:15",
+   "short_id": "56144",
+   "ammonia_ppm": 0,
+   "flow": "not flowing",
+   "water": "standing water in or at the pipe mouth"
   }
  ],
  "tide_source": "NOAA tide predictions, East Rutherford, Passaic River (station 8530403), about 1.9 km upstream of the dock",
@@ -143,7 +167,14 @@
    "time": "12:40",
    "flow": "No pipe flowing",
    "tide": "Rising, about 1.5 hours after low water (predicted low 11:12)",
-   "weather": "2.1 in of rain on 15 December, 0.5 in on 16 December and 0.2 in on 17 December, then none (sampler's report)"
+   "weather": "Gauge read 2.10 in on 15 December, 0.50 in on 16 December and 0.20 in on 17 December, then no rain"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:15",
+   "flow": "No pipe flowing",
+   "tide": "Rising, about 1.5 hours before high water (predicted high 16:48)",
+   "weather": "No rain since the 0.20 in gauge reading on 17 December"
   }
  ]
 }

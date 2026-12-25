@@ -60,7 +60,8 @@
 
 <h2 id="method">How the readings are taken</h2>
 <p>{{ am.method }} Tide is from {{ am.tide_source }}. Rain is from the project rain gauge near the boathouse, or the sampler's report where the table says so.</p>
-
+{% if am.correction %}<p id="correction"><strong>Correction, 13 December readings.</strong> {{ am.correction }}</p>
+{% endif %}
 <h2 id="map-h">Where the pipes are</h2>
 <p>The two sampled pipes NJDEP has mapped are squares, shaded like the grid. The dock pipe is not drawn: the dock's exact spot is left off on purpose, as everywhere on this site. The small dots are the other stormwater outfalls NJDEP has mapped nearby, loaded live from its inventory each time this page opens.</p>
 <div class="status" id="status"></div>
